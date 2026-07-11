@@ -1,0 +1,1083 @@
+/* =====================================================
+   PREMIUM APPLE LIQUID GLASS CALCULATOR
+   STYLE.CSS
+===================================================== */
+
+
+/* =====================
+   RESET
+===================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+
+/* =====================
+   COLORS
+===================== */
+
+:root{
+
+    --bg1:#020617;
+    --bg2:#111827;
+
+    --text:#ffffff;
+    --secondary:#94a3b8;
+
+    --glass:rgba(255,255,255,0.12);
+    --glass-border:rgba(255,255,255,0.22);
+
+    --display:rgba(255,255,255,0.08);
+
+    --shadow:
+    0 25px 60px rgba(0,0,0,.45);
+
+}
+
+
+/* LIGHT MODE */
+
+body.light{
+
+    --bg1:#dbeafe;
+    --bg2:#f8fafc;
+
+    --text:#111827;
+    --secondary:#475569;
+
+    --glass:rgba(255,255,255,.65);
+
+    --glass-border:rgba(0,0,0,.12);
+
+    --display:#ffffff;
+
+}
+
+
+
+/* =====================
+   BODY
+===================== */
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    color:var(--text);
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--bg1),
+        var(--bg2)
+    );
+
+}
+
+
+
+/* =====================
+   ANIMATED AURORA
+===================== */
+
+
+.background{
+
+    position:absolute;
+
+    width:600px;
+
+    height:600px;
+
+    background:
+    radial-gradient(
+        circle,
+        #6366f1,
+        transparent 60%
+    );
+
+    filter:blur(100px);
+
+    animation:
+    moveAurora 12s infinite alternate;
+
+}
+
+
+
+@keyframes moveAurora{
+
+    from{
+
+        transform:
+        translate(-200px,-100px);
+
+    }
+
+
+    to{
+
+        transform:
+        translate(200px,150px);
+
+    }
+
+}
+
+
+
+
+/* =====================
+   THEME BUTTON
+===================== */
+
+
+.theme-toggle{
+
+    position:absolute;
+
+    top:25px;
+
+    right:25px;
+
+}
+
+
+
+.theme-toggle button{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    border:none;
+
+    cursor:pointer;
+
+    color:var(--text);
+
+    background:var(--glass);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid var(--glass-border);
+
+    font-size:20px;
+
+    transition:.3s;
+
+}
+
+
+
+.theme-toggle button:hover{
+
+    transform:
+    rotate(20deg)
+    scale(1.1);
+
+}
+
+
+
+
+
+/* =====================
+   MAIN CARD
+===================== */
+
+
+.container{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+
+.calculator{
+
+
+    width:390px;
+
+    min-height:720px;
+
+
+    padding:25px;
+
+
+    border-radius:40px;
+
+
+    background:
+    linear-gradient(
+        145deg,
+        rgba(255,255,255,.18),
+        rgba(255,255,255,.05)
+    );
+
+
+    backdrop-filter:blur(30px);
+
+
+    border:
+    1px solid var(--glass-border);
+
+
+    box-shadow:var(--shadow);
+
+
+    overflow:hidden;
+
+}
+
+
+
+/* =====================
+   DISPLAY
+===================== */
+
+
+.display-box{
+
+
+    height:130px;
+
+
+    padding:20px;
+
+
+    border-radius:28px;
+
+
+    background:var(--display);
+
+
+    backdrop-filter:blur(20px);
+
+
+    border:
+    1px solid var(--glass-border);
+
+
+    margin-bottom:20px;
+
+
+    box-shadow:
+    inset 0 2px 10px rgba(255,255,255,.15);
+
+
+}
+
+
+
+#historyText{
+
+
+    text-align:right;
+
+    color:var(--secondary);
+
+    height:25px;
+
+    font-size:14px;
+
+}
+
+
+
+#display{
+
+
+    width:100%;
+
+
+    height:70px;
+
+
+    background:none;
+
+
+    border:none;
+
+
+    outline:none;
+
+
+    text-align:right;
+
+
+    color:var(--text);
+
+
+    font-size:42px;
+
+
+    font-weight:700;
+
+}
+
+
+
+
+/* =====================
+   TOP BUTTONS
+===================== */
+
+
+.top-buttons{
+
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:12px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.top-buttons button{
+
+
+    width:48px;
+
+    height:48px;
+
+
+    border-radius:15px;
+
+
+    border:1px solid var(--glass-border);
+
+
+    background:var(--glass);
+
+
+    color:var(--text);
+
+
+    cursor:pointer;
+
+
+    backdrop-filter:blur(15px);
+
+
+    transition:.3s;
+
+
+}
+
+
+
+.top-buttons button:hover{
+
+    transform:
+    translateY(-4px);
+
+}
+
+
+
+
+/* =====================
+   HISTORY BUTTON
+===================== */
+
+
+#historyBtn{
+
+
+    width:100%;
+
+
+    height:65px;
+
+
+    border-radius:22px;
+
+
+    border:none;
+
+
+    margin-bottom:15px;
+
+
+    cursor:pointer;
+
+
+    color:white;
+
+
+    font-size:22px;
+
+
+    font-weight:700;
+
+
+    background:
+    linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6366f1
+    );
+
+
+    box-shadow:
+    0 10px 30px
+    rgba(99,102,241,.5);
+
+
+    transition:.3s;
+
+
+}
+
+
+
+#historyBtn:hover{
+
+    transform:
+    translateY(-5px);
+
+}
+
+
+
+
+
+/* =====================
+   CALCULATOR BUTTONS
+===================== */
+
+
+.buttons{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+
+    gap:15px;
+
+
+}
+
+
+
+
+.buttons button{
+
+
+    height:65px;
+
+
+    border:none;
+
+
+    border-radius:22px;
+
+
+    cursor:pointer;
+
+
+    font-size:22px;
+
+
+    font-weight:600;
+
+
+    color:var(--text);
+
+
+    background:var(--glass);
+
+
+    backdrop-filter:blur(20px);
+
+
+    border:
+    1px solid var(--glass-border);
+
+
+    position:relative;
+
+
+    overflow:hidden;
+
+
+    transition:.35s;
+
+
+
+    box-shadow:
+
+
+    inset 0 2px 5px rgba(255,255,255,.25),
+
+    0 10px 20px rgba(0,0,0,.25);
+
+
+}
+
+
+
+
+/* glass shine */
+
+
+.buttons button::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    width:200%;
+
+
+    height:200%;
+
+
+    top:-80%;
+
+
+    left:-120%;
+
+
+    background:
+    linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.5),
+    transparent
+    );
+
+
+    transform:rotate(25deg);
+
+
+    transition:.7s;
+
+
+}
+
+
+
+.buttons button:hover::before{
+
+    left:120%;
+
+}
+
+
+
+.buttons button:hover{
+
+
+    transform:
+    translateY(-6px)
+    scale(1.03);
+
+
+}
+
+
+
+
+.buttons button:active{
+
+
+    transform:
+    scale(.94);
+
+
+}
+
+
+
+/* COLORS */
+
+
+.operator{
+
+
+    background:
+    linear-gradient(
+    135deg,
+    #3b82f6,
+    #2563eb
+    )!important;
+
+
+    color:white!important;
+
+
+}
+
+
+.equal{
+
+
+    background:
+    linear-gradient(
+    135deg,
+    #34d399,
+    #10b981
+    )!important;
+
+
+    color:white!important;
+
+
+}
+
+
+
+.clear{
+
+
+    background:
+    linear-gradient(
+    135deg,
+    #fb7185,
+    #ef4444
+    )!important;
+
+
+    color:white!important;
+
+
+}
+
+
+
+.delete{
+
+
+    background:
+    linear-gradient(
+    135deg,
+    #fbbf24,
+    #f59e0b
+    )!important;
+
+
+    color:white!important;
+
+
+}
+
+
+
+.percent{
+
+
+    background:
+    linear-gradient(
+    135deg,
+    #c084fc,
+    #8b5cf6
+    )!important;
+
+
+    color:white!important;
+
+
+}
+
+
+.zero{
+
+    grid-column:span 2;
+
+}
+
+
+
+
+/* =====================
+   HISTORY VIEW
+===================== */
+
+
+#historyView{
+
+    display:none;
+
+}
+
+
+
+.history-header{
+
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+
+}
+
+
+
+.history-header h2{
+
+    font-size:28px;
+
+}
+
+
+
+#backBtn{
+
+
+    width:45px;
+
+    height:45px;
+
+
+    border:none;
+
+    border-radius:50%;
+
+
+    cursor:pointer;
+
+
+    background:var(--glass);
+
+
+    color:var(--text);
+
+
+}
+
+
+
+#historyList{
+
+
+    list-style:none;
+
+    max-height:500px;
+
+    overflow-y:auto;
+
+
+}
+
+
+
+#historyList li{
+
+
+    padding:15px;
+
+
+    margin-bottom:12px;
+
+
+    border-radius:18px;
+
+
+    background:var(--glass);
+
+
+    border:
+    1px solid var(--glass-border);
+
+
+    cursor:pointer;
+
+
+    transition:.3s;
+
+
+}
+
+
+
+#historyList li:hover{
+
+
+    transform:
+    translateX(8px);
+
+
+}
+
+
+
+
+
+#clearHistory{
+
+
+    width:100%;
+
+
+    height:55px;
+
+
+    margin-top:20px;
+
+
+    border:none;
+
+
+    border-radius:18px;
+
+
+    background:#ef4444;
+
+
+    color:white;
+
+
+    font-size:18px;
+
+
+    cursor:pointer;
+
+
+}
+
+
+
+
+
+/* =====================
+   RESPONSIVE
+===================== */
+
+
+/* =====================
+   MOBILE RESPONSIVE DESIGN
+===================== */
+
+@media(max-width:600px){
+
+    body{
+
+        padding:15px;
+
+        overflow:auto;
+
+    }
+
+
+    .container{
+
+        width:100%;
+
+        display:flex;
+
+        justify-content:center;
+
+    }
+
+
+    .calculator{
+
+        width:100%;
+
+        max-width:390px;
+
+        min-height:auto;
+
+        padding:18px;
+
+        border-radius:32px;
+
+    }
+
+
+
+    .display-box{
+
+        height:120px;
+
+        padding:15px;
+
+        border-radius:22px;
+
+    }
+
+
+
+    #display{
+
+        font-size:34px;
+
+        height:60px;
+
+    }
+
+
+
+    #historyText{
+
+        font-size:12px;
+
+    }
+
+
+
+    .top-buttons button{
+
+        width:42px;
+
+        height:42px;
+
+    }
+
+
+
+    #historyBtn{
+
+        height:55px;
+
+        font-size:20px;
+
+    }
+
+
+
+    .buttons{
+
+        gap:10px;
+
+    }
+
+
+
+    .buttons button{
+
+        height:58px;
+
+        border-radius:18px;
+
+        font-size:20px;
+
+    }
+
+
+    #historyView{
+
+        height:100%;
+
+    }
+
+
+    #historyList{
+
+        height:380px;
+
+    }
+
+}
+
+
+
+/* Extra small phones */
+
+@media(max-width:360px){
+
+
+    .calculator{
+
+        padding:14px;
+
+    }
+
+
+    #display{
+
+        font-size:28px;
+
+    }
+
+
+    .buttons button{
+
+        height:52px;
+
+        font-size:18px;
+
+    }
+
+
+    .buttons{
+
+        gap:8px;
+
+    }
+
+}
+/* ===== DISPLAY FIX ===== */
+
+#display{
+
+    color:white !important;
+
+    -webkit-text-fill-color:white !important;
+
+    opacity:1 !important;
+
+}
+
+
+body.light #display{
+
+    color:#111827 !important;
+
+    -webkit-text-fill-color:#111827 !important;
+
+    opacity:1 !important;
+
+}
+
+
+#display::placeholder{
+
+    color:#94a3b8 !important;
+
+    opacity:1;
+
+}
+
+
+body.light #display::placeholder{
+
+    color:#64748b !important;
+
+}
